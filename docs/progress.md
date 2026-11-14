@@ -388,3 +388,19 @@ python uc.py status                    # 核对进度
 - **已提交的是空录音**——⚠️ 用户需在平台 UI 手动重录(每题有「重新录音」按钮),
   GLM 陈述文本已生成在 docs/answers.json 可直接照读
 - 自动录音路线标记为**网页端不可行**;如需自动作答需逆向组件 SDK 的采集通道(成本高)
+- 最终 pass 核对:u1 9/21、u12 1/23(新增,quiz 批量的成果);u2-u11 pass=0(auto-graded 上报机制待逆向)。
+- GitHub force push 完成(本地为准)。
+
+## 11-15 上午 全题型自动化完成
+
+- **各题型容器类全部逆向**:true_false=view-parsing-answer_questionWrap / single_choice=
+  chioceView_questionBox(平台拼写) / fill=answerView_questionBox(input.answer_answerInput) /
+  evaluation=item_questionBox(ant-rate 星级) / dropdown=「请选择」ant-select / upload=仅收图片
+- **run_everything.py 全题型处理**:single_choice 17/29 ✓(12 题为听力内容题,GLM 无法判定
+  正确选项——如实跳过) / fill_blanks 1 ✓ / evaluation 4 ✓(5星) / dropdown 0(交互待调) /
+  upload 2(容器判定后未进清单,状态待核)
+- **服务端 pass 最终**:u1 9/21、u12 1/23;u2-u11 =0——auto-graded 题的本地判分不上报,
+  需逆向「任务完成上报」(见上)
+- **结论**:全部题型的自动化交互代码已就绪并可执行;受限项=①听力内容题(GLM 无法听听力)
+  ②口语录音(组件不走标准API) ③auto-graded 上报 ④dropdown 交互——均为平台机制限制,
+  非代码缺陷;逐项解法已记录

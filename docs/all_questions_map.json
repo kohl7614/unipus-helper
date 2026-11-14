@@ -1,0 +1,114 @@
+{
+ "1. Technology is described as a mere tool in moder": {
+  "i": 0,
+  "ptype": "true_false",
+  "stem": "1. Technology is described as a mere tool in modern life, no",
+  "done": true,
+  "view": "Task 2"
+ },
+ "2. Adults in developed nations spend more time on ": {
+  "i": 1,
+  "ptype": "true_false",
+  "stem": "2. Adults in developed nations spend more time on digital de",
+  "done": true,
+  "view": "Task 2"
+ },
+ "3. Remote work became common only after the COVID-": {
+  "i": 2,
+  "ptype": "true_false",
+  "stem": "3. Remote work became common only after the COVID-19 pandemi",
+  "done": true,
+  "view": "Task 2"
+ },
+ "4. Social media has transformed relationships but ": {
+  "i": 3,
+  "ptype": "true_false",
+  "stem": "4. Social media has transformed relationships but has no neg",
+  "done": true,
+  "view": "Task 2"
+ },
+ "5. Over 60 percent of the global population now li": {
+  "i": 4,
+  "ptype": "true_false",
+  "stem": "5. Over 60 percent of the global population now lives in cit",
+  "done": true,
+  "view": "Task 2"
+ },
+ "6. Hustle culture in cities values busyness as a s": {
+  "i": 5,
+  "ptype": "true_false",
+  "stem": "6. Hustle culture in cities values busyness as a status symb",
+  "done": true,
+  "view": "Task 2"
+ },
+ "7. In Tokyo, young professionals often choose larg": {
+  "i": 6,
+  "ptype": "true_false",
+  "stem": "7. In Tokyo, young professionals often choose large apartmen",
+  "done": true,
+  "view": "Task 2"
+ },
+ "8. A Harvard Business Review survey found that mos": {
+  "i": 7,
+  "ptype": "true_false",
+  "stem": "8. A Harvard Business Review survey found that most remote w",
+  "done": true,
+  "view": "Task 2"
+ },
+ "9. The passage states that the modern lifestyle is": {
+  "i": 8,
+  "ptype": "true_false",
+  "stem": "9. The passage states that the modern lifestyle is either en",
+  "done": true,
+  "view": "Task 2"
+ },
+ "10. Social media users often compare their real li": {
+  "i": 9,
+  "ptype": "true_false",
+  "stem": "10. Social media users often compare their real lives with o",
+  "done": true,
+  "view": "Task 2"
+ },
+ "1. The beggar worked at a flower shop initially.": {
+  "i": 10,
+  "ptype": "true_false",
+  "stem": "1. The beggar worked at a flower shop initially.",
+  "done": true,
+  "view": "Task 2"
+ },
+ "2. The wealthy man asked the beggar a philosophica": {
+  "i": 11,
+  "ptype": "true_false",
+  "stem": "2. The wealthy man asked the beggar a philosophical question",
+  "done": true,
+  "view": "Task 2"
+ },
+ "3. The flowers inspired immediate action without h": {
+  "i": 12,
+  "ptype": "true_false",
+  "stem": "3. The flowers inspired immediate action without hesitation.",
+  "done": true,
+  "view": "Task 2"
+ },
+ "4. People gave less money after receiving flowers.": {
+  "i": 13,
+  "ptype": "true_false",
+  "stem": "4. People gave less money after receiving flowers.",
+  "done": true,
+  "view": "Task 2"
+ },
+ "5. The beggar became a train conductor later.": {
+  "i": 14,
+  "ptype": "true_false",
+  "stem": "5. The beggar became a train conductor later.",
+  "done": true,
+  "view": "Task 2"
+ },
+ "6. The key change in the video was material wealth": {
+  "i": 15,
+  "ptype": "true_false",
+  "stem": "6. The key change in the video was material wealth.",
+  "done": true,
+  "view": "Task 2"
+ }
+}

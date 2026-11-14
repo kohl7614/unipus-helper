@@ -1,0 +1,1178 @@
+{
+ "u1/u1g15/u1g16": [
+  {
+   "i": 0,
+   "ptype": "true_false",
+   "stem": "1. Technology is described as a mere tool in modern life, no",
+   "done": true
+  },
+  {
+   "i": 1,
+   "ptype": "true_false",
+   "stem": "2. Adults in developed nations spend more time on digital de",
+   "done": true
+  },
+  {
+   "i": 2,
+   "ptype": "true_false",
+   "stem": "3. Remote work became common only after the COVID-19 pandemi",
+   "done": true
+  },
+  {
+   "i": 3,
+   "ptype": "true_false",
+   "stem": "4. Social media has transformed relationships but has no neg",
+   "done": true
+  },
+  {
+   "i": 4,
+   "ptype": "true_false",
+   "stem": "5. Over 60 percent of the global population now lives in cit",
+   "done": true
+  },
+  {
+   "i": 5,
+   "ptype": "true_false",
+   "stem": "6. Hustle culture in cities values busyness as a status symb",
+   "done": true
+  },
+  {
+   "i": 6,
+   "ptype": "true_false",
+   "stem": "7. In Tokyo, young professionals often choose large apartmen",
+   "done": true
+  },
+  {
+   "i": 7,
+   "ptype": "true_false",
+   "stem": "8. A Harvard Business Review survey found that most remote w",
+   "done": true
+  },
+  {
+   "i": 8,
+   "ptype": "true_false",
+   "stem": "9. The passage states that the modern lifestyle is either en",
+   "done": true
+  },
+  {
+   "i": 9,
+   "ptype": "true_false",
+   "stem": "10. Social media users often compare their real lives with o",
+   "done": true
+  },
+  {
+   "i": 10,
+   "ptype": "true_false",
+   "stem": "1. The beggar worked at a flower shop initially.",
+   "done": true
+  },
+  {
+   "i": 11,
+   "ptype": "true_false",
+   "stem": "2. The wealthy man asked the beggar a philosophical question",
+   "done": true
+  },
+  {
+   "i": 12,
+   "ptype": "true_false",
+   "stem": "3. The flowers inspired immediate action without hesitation.",
+   "done": true
+  },
+  {
+   "i": 13,
+   "ptype": "true_false",
+   "stem": "4. People gave less money after receiving flowers.",
+   "done": true
+  },
+  {
+   "i": 14,
+   "ptype": "true_false",
+   "stem": "5. The beggar became a train conductor later.",
+   "done": true
+  },
+  {
+   "i": 15,
+   "ptype": "true_false",
+   "stem": "6. The key change in the video was material wealth.",
+   "done": true
+  }
+ ],
+ "u1/u1g15/u1g18": [
+  {
+   "i": 0,
+   "ptype": "true_false",
+   "stem": "1. Technology is described as a mere tool in modern life, no",
+   "done": true
+  },
+  {
+   "i": 1,
+   "ptype": "true_false",
+   "stem": "2. Adults in developed nations spend more time on digital de",
+   "done": true
+  },
+  {
+   "i": 2,
+   "ptype": "true_false",
+   "stem": "3. Remote work became common only after the COVID-19 pandemi",
+   "done": true
+  },
+  {
+   "i": 3,
+   "ptype": "true_false",
+   "stem": "4. Social media has transformed relationships but has no neg",
+   "done": true
+  },
+  {
+   "i": 4,
+   "ptype": "true_false",
+   "stem": "5. Over 60 percent of the global population now lives in cit",
+   "done": true
+  },
+  {
+   "i": 5,
+   "ptype": "true_false",
+   "stem": "6. Hustle culture in cities values busyness as a status symb",
+   "done": true
+  },
+  {
+   "i": 6,
+   "ptype": "true_false",
+   "stem": "7. In Tokyo, young professionals often choose large apartmen",
+   "done": true
+  },
+  {
+   "i": 7,
+   "ptype": "true_false",
+   "stem": "8. A Harvard Business Review survey found that most remote w",
+   "done": true
+  },
+  {
+   "i": 8,
+   "ptype": "true_false",
+   "stem": "9. The passage states that the modern lifestyle is either en",
+   "done": true
+  },
+  {
+   "i": 9,
+   "ptype": "true_false",
+   "stem": "10. Social media users often compare their real lives with o",
+   "done": true
+  },
+  {
+   "i": 10,
+   "ptype": "true_false",
+   "stem": "1. The beggar worked at a flower shop initially.",
+   "done": true
+  },
+  {
+   "i": 11,
+   "ptype": "true_false",
+   "stem": "2. The wealthy man asked the beggar a philosophical question",
+   "done": true
+  },
+  {
+   "i": 12,
+   "ptype": "true_false",
+   "stem": "3. The flowers inspired immediate action without hesitation.",
+   "done": true
+  },
+  {
+   "i": 13,
+   "ptype": "true_false",
+   "stem": "4. People gave less money after receiving flowers.",
+   "done": true
+  },
+  {
+   "i": 14,
+   "ptype": "true_false",
+   "stem": "5. The beggar became a train conductor later.",
+   "done": true
+  },
+  {
+   "i": 15,
+   "ptype": "true_false",
+   "stem": "6. The key change in the video was material wealth.",
+   "done": true
+  }
+ ],
+ "u1/u1g15/u1g20": [
+  {
+   "i": 0,
+   "ptype": "true_false",
+   "stem": "1. Technology is described as a mere tool in modern life, no",
+   "done": true
+  },
+  {
+   "i": 1,
+   "ptype": "true_false",
+   "stem": "2. Adults in developed nations spend more time on digital de",
+   "done": true
+  },
+  {
+   "i": 2,
+   "ptype": "true_false",
+   "stem": "3. Remote work became common only after the COVID-19 pandemi",
+   "done": true
+  },
+  {
+   "i": 3,
+   "ptype": "true_false",
+   "stem": "4. Social media has transformed relationships but has no neg",
+   "done": true
+  },
+  {
+   "i": 4,
+   "ptype": "true_false",
+   "stem": "5. Over 60 percent of the global population now lives in cit",
+   "done": true
+  },
+  {
+   "i": 5,
+   "ptype": "true_false",
+   "stem": "6. Hustle culture in cities values busyness as a status symb",
+   "done": true
+  },
+  {
+   "i": 6,
+   "ptype": "true_false",
+   "stem": "7. In Tokyo, young professionals often choose large apartmen",
+   "done": true
+  },
+  {
+   "i": 7,
+   "ptype": "true_false",
+   "stem": "8. A Harvard Business Review survey found that most remote w",
+   "done": true
+  },
+  {
+   "i": 8,
+   "ptype": "true_false",
+   "stem": "9. The passage states that the modern lifestyle is either en",
+   "done": true
+  },
+  {
+   "i": 9,
+   "ptype": "true_false",
+   "stem": "10. Social media users often compare their real lives with o",
+   "done": true
+  },
+  {
+   "i": 10,
+   "ptype": "true_false",
+   "stem": "1. The beggar worked at a flower shop initially.",
+   "done": true
+  },
+  {
+   "i": 11,
+   "ptype": "true_false",
+   "stem": "2. The wealthy man asked the beggar a philosophical question",
+   "done": true
+  },
+  {
+   "i": 12,
+   "ptype": "true_false",
+   "stem": "3. The flowers inspired immediate action without hesitation.",
+   "done": true
+  },
+  {
+   "i": 13,
+   "ptype": "true_false",
+   "stem": "4. People gave less money after receiving flowers.",
+   "done": true
+  },
+  {
+   "i": 14,
+   "ptype": "true_false",
+   "stem": "5. The beggar became a train conductor later.",
+   "done": true
+  },
+  {
+   "i": 15,
+   "ptype": "true_false",
+   "stem": "6. The key change in the video was material wealth.",
+   "done": true
+  }
+ ],
+ "u1/u1g27/u1g28": [
+  {
+   "i": 0,
+   "ptype": "true_false",
+   "stem": "1. Technology is described as a mere tool in modern life, no",
+   "done": true
+  },
+  {
+   "i": 1,
+   "ptype": "true_false",
+   "stem": "2. Adults in developed nations spend more time on digital de",
+   "done": true
+  },
+  {
+   "i": 2,
+   "ptype": "true_false",
+   "stem": "3. Remote work became common only after the COVID-19 pandemi",
+   "done": true
+  },
+  {
+   "i": 3,
+   "ptype": "true_false",
+   "stem": "4. Social media has transformed relationships but has no neg",
+   "done": true
+  },
+  {
+   "i": 4,
+   "ptype": "true_false",
+   "stem": "5. Over 60 percent of the global population now lives in cit",
+   "done": true
+  },
+  {
+   "i": 5,
+   "ptype": "true_false",
+   "stem": "6. Hustle culture in cities values busyness as a status symb",
+   "done": true
+  },
+  {
+   "i": 6,
+   "ptype": "true_false",
+   "stem": "7. In Tokyo, young professionals often choose large apartmen",
+   "done": true
+  },
+  {
+   "i": 7,
+   "ptype": "true_false",
+   "stem": "8. A Harvard Business Review survey found that most remote w",
+   "done": true
+  },
+  {
+   "i": 8,
+   "ptype": "true_false",
+   "stem": "9. The passage states that the modern lifestyle is either en",
+   "done": true
+  },
+  {
+   "i": 9,
+   "ptype": "true_false",
+   "stem": "10. Social media users often compare their real lives with o",
+   "done": true
+  },
+  {
+   "i": 10,
+   "ptype": "true_false",
+   "stem": "1. The beggar worked at a flower shop initially.",
+   "done": true
+  },
+  {
+   "i": 11,
+   "ptype": "true_false",
+   "stem": "2. The wealthy man asked the beggar a philosophical question",
+   "done": true
+  },
+  {
+   "i": 12,
+   "ptype": "true_false",
+   "stem": "3. The flowers inspired immediate action without hesitation.",
+   "done": true
+  },
+  {
+   "i": 13,
+   "ptype": "true_false",
+   "stem": "4. People gave less money after receiving flowers.",
+   "done": true
+  },
+  {
+   "i": 14,
+   "ptype": "true_false",
+   "stem": "5. The beggar became a train conductor later.",
+   "done": true
+  },
+  {
+   "i": 15,
+   "ptype": "true_false",
+   "stem": "6. The key change in the video was material wealth.",
+   "done": true
+  }
+ ],
+ "u1/u1g27/u1g30": [
+  {
+   "i": 0,
+   "ptype": "true_false",
+   "stem": "1. Technology is described as a mere tool in modern life, no",
+   "done": true
+  },
+  {
+   "i": 1,
+   "ptype": "true_false",
+   "stem": "2. Adults in developed nations spend more time on digital de",
+   "done": true
+  },
+  {
+   "i": 2,
+   "ptype": "true_false",
+   "stem": "3. Remote work became common only after the COVID-19 pandemi",
+   "done": true
+  },
+  {
+   "i": 3,
+   "ptype": "true_false",
+   "stem": "4. Social media has transformed relationships but has no neg",
+   "done": true
+  },
+  {
+   "i": 4,
+   "ptype": "true_false",
+   "stem": "5. Over 60 percent of the global population now lives in cit",
+   "done": true
+  },
+  {
+   "i": 5,
+   "ptype": "true_false",
+   "stem": "6. Hustle culture in cities values busyness as a status symb",
+   "done": true
+  },
+  {
+   "i": 6,
+   "ptype": "true_false",
+   "stem": "7. In Tokyo, young professionals often choose large apartmen",
+   "done": true
+  },
+  {
+   "i": 7,
+   "ptype": "true_false",
+   "stem": "8. A Harvard Business Review survey found that most remote w",
+   "done": true
+  },
+  {
+   "i": 8,
+   "ptype": "true_false",
+   "stem": "9. The passage states that the modern lifestyle is either en",
+   "done": true
+  },
+  {
+   "i": 9,
+   "ptype": "true_false",
+   "stem": "10. Social media users often compare their real lives with o",
+   "done": true
+  },
+  {
+   "i": 10,
+   "ptype": "true_false",
+   "stem": "1. The beggar worked at a flower shop initially.",
+   "done": true
+  },
+  {
+   "i": 11,
+   "ptype": "true_false",
+   "stem": "2. The wealthy man asked the beggar a philosophical question",
+   "done": true
+  },
+  {
+   "i": 12,
+   "ptype": "true_false",
+   "stem": "3. The flowers inspired immediate action without hesitation.",
+   "done": true
+  },
+  {
+   "i": 13,
+   "ptype": "true_false",
+   "stem": "4. People gave less money after receiving flowers.",
+   "done": true
+  },
+  {
+   "i": 14,
+   "ptype": "true_false",
+   "stem": "5. The beggar became a train conductor later.",
+   "done": true
+  },
+  {
+   "i": 15,
+   "ptype": "true_false",
+   "stem": "6. The key change in the video was material wealth.",
+   "done": true
+  }
+ ],
+ "u1/u1g34/u1g35/u1g36/u1g37/u1g38": [
+  {
+   "i": 0,
+   "ptype": "true_false",
+   "stem": "1. Technology is described as a mere tool in modern life, no",
+   "done": true
+  },
+  {
+   "i": 1,
+   "ptype": "true_false",
+   "stem": "2. Adults in developed nations spend more time on digital de",
+   "done": true
+  },
+  {
+   "i": 2,
+   "ptype": "true_false",
+   "stem": "3. Remote work became common only after the COVID-19 pandemi",
+   "done": true
+  },
+  {
+   "i": 3,
+   "ptype": "true_false",
+   "stem": "4. Social media has transformed relationships but has no neg",
+   "done": true
+  },
+  {
+   "i": 4,
+   "ptype": "true_false",
+   "stem": "5. Over 60 percent of the global population now lives in cit",
+   "done": true
+  },
+  {
+   "i": 5,
+   "ptype": "true_false",
+   "stem": "6. Hustle culture in cities values busyness as a status symb",
+   "done": true
+  },
+  {
+   "i": 6,
+   "ptype": "true_false",
+   "stem": "7. In Tokyo, young professionals often choose large apartmen",
+   "done": true
+  },
+  {
+   "i": 7,
+   "ptype": "true_false",
+   "stem": "8. A Harvard Business Review survey found that most remote w",
+   "done": true
+  },
+  {
+   "i": 8,
+   "ptype": "true_false",
+   "stem": "9. The passage states that the modern lifestyle is either en",
+   "done": true
+  },
+  {
+   "i": 9,
+   "ptype": "true_false",
+   "stem": "10. Social media users often compare their real lives with o",
+   "done": true
+  },
+  {
+   "i": 10,
+   "ptype": "true_false",
+   "stem": "1. The beggar worked at a flower shop initially.",
+   "done": true
+  },
+  {
+   "i": 11,
+   "ptype": "true_false",
+   "stem": "2. The wealthy man asked the beggar a philosophical question",
+   "done": true
+  },
+  {
+   "i": 12,
+   "ptype": "true_false",
+   "stem": "3. The flowers inspired immediate action without hesitation.",
+   "done": true
+  },
+  {
+   "i": 13,
+   "ptype": "true_false",
+   "stem": "4. People gave less money after receiving flowers.",
+   "done": true
+  },
+  {
+   "i": 14,
+   "ptype": "true_false",
+   "stem": "5. The beggar became a train conductor later.",
+   "done": true
+  },
+  {
+   "i": 15,
+   "ptype": "true_false",
+   "stem": "6. The key change in the video was material wealth.",
+   "done": true
+  }
+ ],
+ "u1/u1g34/u1g35/u1g41": [
+  {
+   "i": 0,
+   "ptype": "true_false",
+   "stem": "1. Technology is described as a mere tool in modern life, no",
+   "done": true
+  },
+  {
+   "i": 1,
+   "ptype": "true_false",
+   "stem": "2. Adults in developed nations spend more time on digital de",
+   "done": true
+  },
+  {
+   "i": 2,
+   "ptype": "true_false",
+   "stem": "3. Remote work became common only after the COVID-19 pandemi",
+   "done": true
+  },
+  {
+   "i": 3,
+   "ptype": "true_false",
+   "stem": "4. Social media has transformed relationships but has no neg",
+   "done": true
+  },
+  {
+   "i": 4,
+   "ptype": "true_false",
+   "stem": "5. Over 60 percent of the global population now lives in cit",
+   "done": true
+  },
+  {
+   "i": 5,
+   "ptype": "true_false",
+   "stem": "6. Hustle culture in cities values busyness as a status symb",
+   "done": true
+  },
+  {
+   "i": 6,
+   "ptype": "true_false",
+   "stem": "7. In Tokyo, young professionals often choose large apartmen",
+   "done": true
+  },
+  {
+   "i": 7,
+   "ptype": "true_false",
+   "stem": "8. A Harvard Business Review survey found that most remote w",
+   "done": true
+  },
+  {
+   "i": 8,
+   "ptype": "true_false",
+   "stem": "9. The passage states that the modern lifestyle is either en",
+   "done": true
+  },
+  {
+   "i": 9,
+   "ptype": "true_false",
+   "stem": "10. Social media users often compare their real lives with o",
+   "done": true
+  },
+  {
+   "i": 10,
+   "ptype": "true_false",
+   "stem": "1. The beggar worked at a flower shop initially.",
+   "done": true
+  },
+  {
+   "i": 11,
+   "ptype": "true_false",
+   "stem": "2. The wealthy man asked the beggar a philosophical question",
+   "done": true
+  },
+  {
+   "i": 12,
+   "ptype": "true_false",
+   "stem": "3. The flowers inspired immediate action without hesitation.",
+   "done": true
+  },
+  {
+   "i": 13,
+   "ptype": "true_false",
+   "stem": "4. People gave less money after receiving flowers.",
+   "done": true
+  },
+  {
+   "i": 14,
+   "ptype": "true_false",
+   "stem": "5. The beggar became a train conductor later.",
+   "done": true
+  },
+  {
+   "i": 15,
+   "ptype": "true_false",
+   "stem": "6. The key change in the video was material wealth.",
+   "done": true
+  }
+ ],
+ "u1/u1g34/u1g35/u1g46": [
+  {
+   "i": 0,
+   "ptype": "true_false",
+   "stem": "1. Technology is described as a mere tool in modern life, no",
+   "done": true
+  },
+  {
+   "i": 1,
+   "ptype": "true_false",
+   "stem": "2. Adults in developed nations spend more time on digital de",
+   "done": true
+  },
+  {
+   "i": 2,
+   "ptype": "true_false",
+   "stem": "3. Remote work became common only after the COVID-19 pandemi",
+   "done": true
+  },
+  {
+   "i": 3,
+   "ptype": "true_false",
+   "stem": "4. Social media has transformed relationships but has no neg",
+   "done": true
+  },
+  {
+   "i": 4,
+   "ptype": "true_false",
+   "stem": "5. Over 60 percent of the global population now lives in cit",
+   "done": true
+  },
+  {
+   "i": 5,
+   "ptype": "true_false",
+   "stem": "6. Hustle culture in cities values busyness as a status symb",
+   "done": true
+  },
+  {
+   "i": 6,
+   "ptype": "true_false",
+   "stem": "7. In Tokyo, young professionals often choose large apartmen",
+   "done": true
+  },
+  {
+   "i": 7,
+   "ptype": "true_false",
+   "stem": "8. A Harvard Business Review survey found that most remote w",
+   "done": true
+  },
+  {
+   "i": 8,
+   "ptype": "true_false",
+   "stem": "9. The passage states that the modern lifestyle is either en",
+   "done": true
+  },
+  {
+   "i": 9,
+   "ptype": "true_false",
+   "stem": "10. Social media users often compare their real lives with o",
+   "done": true
+  },
+  {
+   "i": 10,
+   "ptype": "true_false",
+   "stem": "1. The beggar worked at a flower shop initially.",
+   "done": true
+  },
+  {
+   "i": 11,
+   "ptype": "true_false",
+   "stem": "2. The wealthy man asked the beggar a philosophical question",
+   "done": true
+  },
+  {
+   "i": 12,
+   "ptype": "true_false",
+   "stem": "3. The flowers inspired immediate action without hesitation.",
+   "done": true
+  },
+  {
+   "i": 13,
+   "ptype": "true_false",
+   "stem": "4. People gave less money after receiving flowers.",
+   "done": true
+  },
+  {
+   "i": 14,
+   "ptype": "true_false",
+   "stem": "5. The beggar became a train conductor later.",
+   "done": true
+  },
+  {
+   "i": 15,
+   "ptype": "true_false",
+   "stem": "6. The key change in the video was material wealth.",
+   "done": true
+  }
+ ],
+ "u1/u1g48": [
+  {
+   "i": 0,
+   "ptype": "true_false",
+   "stem": "1. Technology is described as a mere tool in modern life, no",
+   "done": true
+  },
+  {
+   "i": 1,
+   "ptype": "true_false",
+   "stem": "2. Adults in developed nations spend more time on digital de",
+   "done": true
+  },
+  {
+   "i": 2,
+   "ptype": "true_false",
+   "stem": "3. Remote work became common only after the COVID-19 pandemi",
+   "done": true
+  },
+  {
+   "i": 3,
+   "ptype": "true_false",
+   "stem": "4. Social media has transformed relationships but has no neg",
+   "done": true
+  },
+  {
+   "i": 4,
+   "ptype": "true_false",
+   "stem": "5. Over 60 percent of the global population now lives in cit",
+   "done": true
+  },
+  {
+   "i": 5,
+   "ptype": "true_false",
+   "stem": "6. Hustle culture in cities values busyness as a status symb",
+   "done": true
+  },
+  {
+   "i": 6,
+   "ptype": "true_false",
+   "stem": "7. In Tokyo, young professionals often choose large apartmen",
+   "done": true
+  },
+  {
+   "i": 7,
+   "ptype": "true_false",
+   "stem": "8. A Harvard Business Review survey found that most remote w",
+   "done": true
+  },
+  {
+   "i": 8,
+   "ptype": "true_false",
+   "stem": "9. The passage states that the modern lifestyle is either en",
+   "done": true
+  },
+  {
+   "i": 9,
+   "ptype": "true_false",
+   "stem": "10. Social media users often compare their real lives with o",
+   "done": true
+  },
+  {
+   "i": 10,
+   "ptype": "true_false",
+   "stem": "1. The beggar worked at a flower shop initially.",
+   "done": true
+  },
+  {
+   "i": 11,
+   "ptype": "true_false",
+   "stem": "2. The wealthy man asked the beggar a philosophical question",
+   "done": true
+  },
+  {
+   "i": 12,
+   "ptype": "true_false",
+   "stem": "3. The flowers inspired immediate action without hesitation.",
+   "done": true
+  },
+  {
+   "i": 13,
+   "ptype": "true_false",
+   "stem": "4. People gave less money after receiving flowers.",
+   "done": true
+  },
+  {
+   "i": 14,
+   "ptype": "true_false",
+   "stem": "5. The beggar became a train conductor later.",
+   "done": true
+  },
+  {
+   "i": 15,
+   "ptype": "true_false",
+   "stem": "6. The key change in the video was material wealth.",
+   "done": true
+  }
+ ],
+ "u1/u1g1/u1g2": [
+  {
+   "i": 0,
+   "ptype": "true_false",
+   "stem": "1. Technology is described as a mere tool in modern life, no",
+   "done": true
+  },
+  {
+   "i": 1,
+   "ptype": "true_false",
+   "stem": "2. Adults in developed nations spend more time on digital de",
+   "done": true
+  },
+  {
+   "i": 2,
+   "ptype": "true_false",
+   "stem": "3. Remote work became common only after the COVID-19 pandemi",
+   "done": true
+  },
+  {
+   "i": 3,
+   "ptype": "true_false",
+   "stem": "4. Social media has transformed relationships but has no neg",
+   "done": true
+  },
+  {
+   "i": 4,
+   "ptype": "true_false",
+   "stem": "5. Over 60 percent of the global population now lives in cit",
+   "done": true
+  },
+  {
+   "i": 5,
+   "ptype": "true_false",
+   "stem": "6. Hustle culture in cities values busyness as a status symb",
+   "done": true
+  },
+  {
+   "i": 6,
+   "ptype": "true_false",
+   "stem": "7. In Tokyo, young professionals often choose large apartmen",
+   "done": true
+  },
+  {
+   "i": 7,
+   "ptype": "true_false",
+   "stem": "8. A Harvard Business Review survey found that most remote w",
+   "done": true
+  },
+  {
+   "i": 8,
+   "ptype": "true_false",
+   "stem": "9. The passage states that the modern lifestyle is either en",
+   "done": true
+  },
+  {
+   "i": 9,
+   "ptype": "true_false",
+   "stem": "10. Social media users often compare their real lives with o",
+   "done": true
+  },
+  {
+   "i": 10,
+   "ptype": "true_false",
+   "stem": "1. The beggar worked at a flower shop initially.",
+   "done": true
+  },
+  {
+   "i": 11,
+   "ptype": "true_false",
+   "stem": "2. The wealthy man asked the beggar a philosophical question",
+   "done": true
+  },
+  {
+   "i": 12,
+   "ptype": "true_false",
+   "stem": "3. The flowers inspired immediate action without hesitation.",
+   "done": true
+  },
+  {
+   "i": 13,
+   "ptype": "true_false",
+   "stem": "4. People gave less money after receiving flowers.",
+   "done": true
+  },
+  {
+   "i": 14,
+   "ptype": "true_false",
+   "stem": "5. The beggar became a train conductor later.",
+   "done": true
+  },
+  {
+   "i": 15,
+   "ptype": "true_false",
+   "stem": "6. The key change in the video was material wealth.",
+   "done": true
+  }
+ ],
+ "u1/u1g4/u1g50": [
+  {
+   "i": 0,
+   "ptype": "true_false",
+   "stem": "1. Technology is described as a mere tool in modern life, no",
+   "done": true
+  },
+  {
+   "i": 1,
+   "ptype": "true_false",
+   "stem": "2. Adults in developed nations spend more time on digital de",
+   "done": true
+  },
+  {
+   "i": 2,
+   "ptype": "true_false",
+   "stem": "3. Remote work became common only after the COVID-19 pandemi",
+   "done": true
+  },
+  {
+   "i": 3,
+   "ptype": "true_false",
+   "stem": "4. Social media has transformed relationships but has no neg",
+   "done": true
+  },
+  {
+   "i": 4,
+   "ptype": "true_false",
+   "stem": "5. Over 60 percent of the global population now lives in cit",
+   "done": true
+  },
+  {
+   "i": 5,
+   "ptype": "true_false",
+   "stem": "6. Hustle culture in cities values busyness as a status symb",
+   "done": true
+  },
+  {
+   "i": 6,
+   "ptype": "true_false",
+   "stem": "7. In Tokyo, young professionals often choose large apartmen",
+   "done": true
+  },
+  {
+   "i": 7,
+   "ptype": "true_false",
+   "stem": "8. A Harvard Business Review survey found that most remote w",
+   "done": true
+  },
+  {
+   "i": 8,
+   "ptype": "true_false",
+   "stem": "9. The passage states that the modern lifestyle is either en",
+   "done": true
+  },
+  {
+   "i": 9,
+   "ptype": "true_false",
+   "stem": "10. Social media users often compare their real lives with o",
+   "done": true
+  },
+  {
+   "i": 10,
+   "ptype": "true_false",
+   "stem": "1. The beggar worked at a flower shop initially.",
+   "done": true
+  },
+  {
+   "i": 11,
+   "ptype": "true_false",
+   "stem": "2. The wealthy man asked the beggar a philosophical question",
+   "done": true
+  },
+  {
+   "i": 12,
+   "ptype": "true_false",
+   "stem": "3. The flowers inspired immediate action without hesitation.",
+   "done": true
+  },
+  {
+   "i": 13,
+   "ptype": "true_false",
+   "stem": "4. People gave less money after receiving flowers.",
+   "done": true
+  },
+  {
+   "i": 14,
+   "ptype": "true_false",
+   "stem": "5. The beggar became a train conductor later.",
+   "done": true
+  },
+  {
+   "i": 15,
+   "ptype": "true_false",
+   "stem": "6. The key change in the video was material wealth.",
+   "done": true
+  }
+ ],
+ "u1/u1g11/u1g12/u1g13/u1g53": [
+  {
+   "i": 0,
+   "ptype": "true_false",
+   "stem": "1. Technology is described as a mere tool in modern life, no",
+   "done": true
+  },
+  {
+   "i": 1,
+   "ptype": "true_false",
+   "stem": "2. Adults in developed nations spend more time on digital de",
+   "done": true
+  },
+  {
+   "i": 2,
+   "ptype": "true_false",
+   "stem": "3. Remote work became common only after the COVID-19 pandemi",
+   "done": true
+  },
+  {
+   "i": 3,
+   "ptype": "true_false",
+   "stem": "4. Social media has transformed relationships but has no neg",
+   "done": true
+  },
+  {
+   "i": 4,
+   "ptype": "true_false",
+   "stem": "5. Over 60 percent of the global population now lives in cit",
+   "done": true
+  },
+  {
+   "i": 5,
+   "ptype": "true_false",
+   "stem": "6. Hustle culture in cities values busyness as a status symb",
+   "done": true
+  },
+  {
+   "i": 6,
+   "ptype": "true_false",
+   "stem": "7. In Tokyo, young professionals often choose large apartmen",
+   "done": true
+  },
+  {
+   "i": 7,
+   "ptype": "true_false",
+   "stem": "8. A Harvard Business Review survey found that most remote w",
+   "done": true
+  },
+  {
+   "i": 8,
+   "ptype": "true_false",
+   "stem": "9. The passage states that the modern lifestyle is either en",
+   "done": true
+  },
+  {
+   "i": 9,
+   "ptype": "true_false",
+   "stem": "10. Social media users often compare their real lives with o",
+   "done": true
+  },
+  {
+   "i": 10,
+   "ptype": "true_false",
+   "stem": "1. The beggar worked at a flower shop initially.",
+   "done": true
+  },
+  {
+   "i": 11,
+   "ptype": "true_false",
+   "stem": "2. The wealthy man asked the beggar a philosophical question",
+   "done": true
+  },
+  {
+   "i": 12,
+   "ptype": "true_false",
+   "stem": "3. The flowers inspired immediate action without hesitation.",
+   "done": true
+  },
+  {
+   "i": 13,
+   "ptype": "true_false",
+   "stem": "4. People gave less money after receiving flowers.",
+   "done": true
+  },
+  {
+   "i": 14,
+   "ptype": "true_false",
+   "stem": "5. The beggar became a train conductor later.",
+   "done": true
+  },
+  {
+   "i": 15,
+   "ptype": "true_false",
+   "stem": "6. The key change in the video was material wealth.",
+   "done": true
+  }
+ ]
+}
