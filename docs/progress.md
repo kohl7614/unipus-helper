@@ -328,3 +328,29 @@ python uc_quiz.py --unit 1 --all       # 阶段2:GLM 答题 dry-run → 核对 r
 python uc_quiz.py --unit 1 --all --commit  # 阶段3:真实提交(判断/选择;upload 留人工)
 python uc.py status                    # 核对进度
 ```
+- [2026-11-14T15:08:19] study: 本次 0 节,累计 5/107。
+- [2026-11-14T15:18:47] oral: 0 题处理(ok=0,dry=True)。
+- [2026-11-14T15:19:52] oral: 0 题处理(ok=0,dry=True)。
+- [2026-11-14T15:22:07] oral: 8 题处理(ok=8,dry=True)。
+- [2026-11-14T15:28:41] oral: 16 题处理(ok=0,dry=False)。
+- [2026-11-14T15:37:48] oral: 16 题处理(ok=0,dry=False)。
+- [2026-11-14T15:46:02] oral: 16 题处理(ok=0,dry=False)。
+- [2026-11-14T15:48:15] oral: 2 题处理(ok=2,dry=False)。
+- [2026-11-14T15:51:43] oral: 0 题处理(ok=0,dry=False)。
+- [2026-11-14T15:55:15] oral: 0 题处理(ok=0,dry=False)。
+- [2026-11-14T15:58:05] oral: 0 题处理(ok=0,dry=False)。
+- [2026-11-14T16:06:48] oral: 0 题处理(ok=0,dry=False)。
+- [2026-11-14T16:22:07] quiz: 0 节点 0 题,模式=dry-run,提交 0。
+
+## 06:xx 题型全覆盖 + 可视化仪表盘(新体系版)
+
+- **题型全谱**(U1 实测):true_false(16) / single_choice(29) / oral_personal_state(8) /
+  multi_media_upload(2) / fill_blanks(1) / fill_blanks_dropdown(1) / evaluation(4)
+- **口语题自动作答**(uc_oral.py):GLM 陈述文本 → edge-tts 语音(-15% 语速,3 音色轮换) →
+  虚拟麦克风 hook(add_init_script 页面加载前注入,解决 SDK 缓存原生引用问题) →
+  点击开始 → 喂音频流 → 停止提交;dry-run 全流程验证 8 题 ✓;TTS 参数 bug(--rate=-15%
+  等号形式)已修;录音视图定位待精确逆向(题按组视图渲染,46 节点扫描脚本 diag_oral_scan.py)
+- **upload 题自动上传**:TTS 生成音频 → ant-upload input[type=file] set_input_files → 提交
+- **dashboard 新体系版**:统计卡(学习进度/答案缓存/口语) + 单元树(服务端核对状态) +
+  一键执行(study/quiz/oral,含 commit 确认) + 实时日志;API 验证通过(12 units/290 leaves)
+- done_keys 匹配修复(leaf id 从路径尾段比对)

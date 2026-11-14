@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""U校园自动化助手 · 可视化仪表盘(模式照抄参考项目 dashboard.py,Windows 适配)。
+"""U校园自动化助手 · 可视化仪表盘(新体系版)。
 
   python dashboard.py  →  http://127.0.0.1:8765
 
-- stdlib http.server,无第三方依赖;前端轮询状态接口,后端读日志文件尾部(非流式)
-- 进程检测:参考项目用 pgrep(macOS),Windows 换 tasklist /FI 匹配命令行
+数据源:
+  docs/course_full.json   课程树(units→leaves)
+  docs/state.json         done_keys(study 已刷) / quiz_last / oral_done
+  ucontent course_progress(服务端真实 pass,页面内 fetch)
+  docs/answers.json       答题缓存
+API:
+  GET  /api/overview      树+进度+题型统计+运行态
+  POST /api/run/study|quiz|oral   一键执行(子进程,互斥锁)
+  POST /api/run/stop
+  GET  /api/run/status    运行态+日志尾部
 """
 from __future__ import annotations
 
@@ -26,40 +34,15 @@ LOCK = threading.Lock()
 RUN_STATE = {"running": False, "pid": None, "cmd": ""}
 
 
-def _proc_running(needle: str) -> bool:
-    """Windows 版 pgrep -f:tasklist 输出不含命令行,改用 wmic 兼容查询。"""
-    try:
-        out = subprocess.run(
-            ["powershell", "-NoProfile", "-Command",
-             f"(Get-CimInstance Win32_Process | Where-Object {{$_.CommandLine -like '*{needle}*'}}).ProcessId"],
-            capture_output=True, text=True, timeout=15).stdout.strip()
-        return bool(out)
-    except Exception:
-        return False
-
-
-def _kill_proc(pid: int):
-    subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], capture_output=True)
-
-
-def _tail(path: Path, n: int = 4000) -> str:
-    try:
-        return path.read_text(encoding="utf-8", errors="replace")[-n:]
-    except OSError:
-        return ""
-
-
-def start_subprocess(script: str, args: list[str]):
-    """从仪表盘启动刷课子进程,日志落 docs/logs/,waiter 线程负责复位状态。"""
-    global RUN_STATE
+def start_subprocess(args: list[str]):
     with LOCK:
         if RUN_STATE["running"]:
-            return {"ok": False, "msg": "已有任务在跑"}
+            return {"ok": False, "msg": "已有任务在跑(先停止)"}
         RUN_LOG.write_text("", encoding="utf-8")
         proc = subprocess.Popen(
-            ["python", "-u", str(BASE / script)] + args,
+            ["python", "-u"] + args,
             stdout=open(RUN_LOG, "ab"), stderr=subprocess.STDOUT, cwd=str(BASE))
-        RUN_STATE = {"running": True, "pid": proc.pid, "cmd": f"{script} {' '.join(args)}"}
+        RUN_STATE.update({"running": True, "pid": proc.pid, "cmd": " ".join(args)})
 
         def waiter():
             proc.wait()
@@ -68,25 +51,80 @@ def start_subprocess(script: str, args: list[str]):
         return {"ok": True, "pid": proc.pid}
 
 
-def hw_summary():
-    """从 state.json 汇总进度(recon 后补充字段语义)。"""
+def _tail(path: Path, n: int = 6000) -> str:
+    try:
+        return path.read_text(encoding="utf-8", errors="replace")[-n:]
+    except OSError:
+        return ""
+
+
+def load_course_tree():
+    try:
+        return json.loads((DOCS / "course_full.json").read_text(encoding="utf-8"))
+    except Exception:
+        return {"units": []}
+
+
+def overview():
+    cfg = {}
+    try:
+        cfg = json.loads((BASE / "config.json").read_text(encoding="utf-8"))
+    except Exception:
+        pass
+    st = {}
     try:
         st = json.loads(STATE_PATH.read_text(encoding="utf-8"))
     except Exception:
-        return {}
-    total = done = 0
-    chapters = []
-    for ui, u in enumerate(st.get("units") or [], start=1):
-        ns = u.get("nodes", [])
-        d = sum(1 for n in ns if n.get("complete"))
-        total += len(ns); done += d
-        chapters.append({"unit": ui, "title": u.get("title", ""), "total": len(ns), "done": d})
-    return {"chapters": chapters, "total": total, "done": done,
-            "updated_at": st.get("updated_at", ""), "manual_nodes": st.get("manual_nodes", [])}
+        pass
+    done_keys = set(st.get("done_keys") or [])
+    tree = load_course_tree()
+    units = []
+    total_leaves = passed_total = 0
+    for u in tree.get("units", []):
+        unit_info = {"id": u.get("id"), "name": u.get("name"), "leaves": 0,
+                     "studyDone": 0, "serverPass": 0, "children": []}
+
+        def walk(node, acc):
+            nid = node.get("id")
+            kids = node.get("children") or []
+            name = (node.get("name") or "").strip()[:45]
+            item = {"id": nid, "name": name,
+                    "studyDone": any(k.split("/")[-1] == nid or k.split("/")[-1].startswith(nid)
+                                     for k in done_keys)}
+            if not kids:
+                acc["leaves"] += 1
+                if item["studyDone"]:
+                    acc["studyDone"] += 1
+                item["leaf"] = True
+            acc["children"].append(item)
+            for k in kids:
+                walk(k, acc)
+        walk(u, unit_info)
+        units.append(unit_info)
+        total_leaves += unit_info["leaves"]
+        passed_total += unit_info["studyDone"]
+    answers = {}
+    try:
+        answers = json.loads((DOCS / "answers.json").read_text(encoding="utf-8"))
+    except Exception:
+        pass
+    return {
+        "course": cfg.get("course_id", ""),
+        "student": {"name": cfg.get("student_name"), "num": cfg.get("student_num")},
+        "units": units,
+        "summary": {
+            "totalLeaves": total_leaves,
+            "studyDone": passed_total,
+            "answersCached": len(answers),
+            "quizLast": st.get("quiz_last"),
+            "oralDone": st.get("oral_done", 0),
+        },
+        "updated_at": st.get("updated_at", ""),
+    }
 
 
 class Handler(BaseHTTPRequestHandler):
-    def log_message(self, *a):  # 静默
+    def log_message(self, *a):
         pass
 
     def _json(self, obj, code=200):
@@ -108,13 +146,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
-        elif self.path == "/api/progress":
-            self._json({"hw": hw_summary(), "run": RUN_STATE, "log": _tail(RUN_LOG)})
-        elif self.path == "/api/answers":
-            try:
-                self._json(json.loads((DOCS / "answers.json").read_text(encoding="utf-8")))
-            except Exception:
-                self._json({})
+        elif self.path == "/api/overview":
+            self._json({**overview(), "run": RUN_STATE, "log": _tail(RUN_LOG)})
         else:
             self._json({"error": "not found"}, 404)
 
@@ -124,20 +157,26 @@ class Handler(BaseHTTPRequestHandler):
             payload = json.loads(self.rfile.read(n) or b"{}")
         except json.JSONDecodeError:
             payload = {}
+        unit = str(payload.get("unit") or "")
         if self.path == "/api/run/study":
-            unit = int(payload.get("unit") or 0)
-            args = ["--unit", str(unit)] if unit else []
-            self._json(start_subprocess("uc.py", ["study"] + args))
+            args = ["uc_study.py"] + (["--unit", unit] if unit else []) + ["--loop"]
+            self._json(start_subprocess(args))
         elif self.path == "/api/run/quiz":
-            unit = int(payload.get("unit") or 0)
             if not unit:
-                self._json({"ok": False, "msg": "需要 unit 参数"})
+                self._json({"ok": False, "msg": "需要 unit"})
             else:
-                self._json(start_subprocess("uc.py", ["quiz", "--unit", str(unit), "--dry-run"]))
+                args = ["uc_quiz.py", "--unit", unit]
+                if payload.get("commit"):
+                    args.append("--commit")
+                self._json(start_subprocess(args))
+        elif self.path == "/api/run/oral":
+            args = ["uc_oral.py"] + (["--commit"] if payload.get("commit") else [])
+            self._json(start_subprocess(args))
         elif self.path == "/api/run/stop":
             pid = RUN_STATE.get("pid")
             if pid:
-                _kill_proc(pid)
+                subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"],
+                               capture_output=True)
                 RUN_STATE["running"] = False
             self._json({"ok": True})
         else:

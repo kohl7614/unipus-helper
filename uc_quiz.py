@@ -221,6 +221,67 @@ def commit_answer(player, ipub_frame, q, ans) -> bool:
         return False
 
 
+def commit_upload(player, ipub_frame, q, cfg) -> bool:
+    """upload 题自动作答:生成 TTS 音频(陈述答案语音)→ ant-upload input[type=file] 上传。"""
+    try:
+        stem = q.get("stem", "")
+        import uc_oral as O
+        import uc_quiz as Q
+        answers = load_answers()
+        k = question_key(stem)
+        cached = answers.get(k)
+        speak = cached.get("value") if cached and cached.get("kind") == "text" else None
+        if not speak:
+            speak = O.glm_speak_text(stem, cfg)
+            if speak:
+                answers[k] = {"kind": "text", "value": speak, "source": "glm",
+                              "cached_at": time.strftime("%Y-%m-%d %H:%M:%S")}
+                save_answers(answers)
+        if not speak:
+            print("  [upload!] 无答案文本,跳过")
+            return False
+        mp3 = O.ORAL_DIR / f"upload_{question_key(stem)}.mp3"
+        O.ORAL_DIR.mkdir(exist_ok=True)
+        if not mp3.exists() and not O.tts_make(speak, mp3):
+            print("  [upload!] TTS 失败")
+            return False
+        # 定位该 box 的 file input(Playwright set_input_files)
+        bi = q.get("boxIdx", 0)
+        input_el = ipub_frame.evaluate(
+            """(bi) => {
+                const box = document.querySelectorAll('[class*="answer_questionBox"]')[bi];
+                if (!box) return null;
+                const inp = box.querySelector('input[type=file]');
+                return inp ? {found: true} : {found: false};
+            }""", bi)
+        if not (input_el or {}).get("found"):
+            print("  [upload!] 无 file input")
+            return False
+        # set_input_files 需要元素句柄:用 frame locator
+        loc = ipub_frame.locator('[class*="answer_questionBox"]').nth(bi).locator('input[type=file]')
+        loc.set_input_files(str(mp3))
+        time.sleep(random.uniform(3, 6))
+        # 提交
+        ok = ipub_frame.evaluate(
+            """(bi) => {
+                const box = document.querySelectorAll('[class*="answer_questionBox"]')[bi];
+                const scope = (box && box.closest('[class*="questionBlockNode"]')) || document;
+                let target = null;
+                scope.querySelectorAll('*').forEach(e => {
+                    const t = (e.innerText || '').trim();
+                    if (t === '提交' && e.offsetParent !== null) {
+                        if (!target || e.children.length < target.children.length) target = e;
+                    }
+                });
+                if (target) { target.click(); return true; }
+                return false;
+            }""", bi)
+        return bool(ok)
+    except Exception as e:
+        print(f"  [upload!] {str(e)[:120]}")
+        return False
+
+
 def cmd_quiz(args):
     global CID, OPEN_ID
     cfg = load_config()
@@ -294,7 +355,14 @@ def cmd_quiz(args):
                         if args.limit and submitted >= args.limit:
                             print(f"  [limit] 已达本次提交上限 {args.limit},跳过后续作答/提交。")
                             break
-                        if q.get("final_answer", {}).get("kind") in ("skip", "upload"):
+                        if q.get("final_answer", {}).get("kind") == "skip":
+                            continue
+                        if q.get("type") == "upload":
+                            ok_up = commit_upload(player, ipub, q, cfg)
+                            if ok_up:
+                                submitted += 1
+                                print(f"  [commit] upload 已上传(累计 {submitted})")
+                                sleep_log(random.uniform(pace["submit_min"], pace["submit_max"]), "提交间隔")
                             continue
                         ok = commit_answer(player, ipub, q, q["final_answer"])
                         if ok:

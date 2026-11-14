@@ -1,0 +1,92 @@
+[
+ {
+  "leaf": "u1g2",
+  "path": "u1/u1/u1g1/u1g2",
+  "name": "After completing this unit, you will be ",
+  "types": {
+   "multi_media_upload": 2,
+   "true_false": 16
+  }
+ },
+ {
+  "leaf": "u1g3",
+  "path": "u1/u1/u1g1/u1g3",
+  "name": "listen for signal words and expressions;",
+  "types": {
+   "multi_media_upload": 2,
+   "true_false": 16
+  }
+ },
+ {
+  "leaf": "u1g59",
+  "path": "u1/u1/u1g4/u1g59",
+  "name": "Make a report on your lifestyle and heal",
+  "types": {
+   "multi_media_upload": 2,
+   "true_false": 16
+  }
+ },
+ {
+  "leaf": "u1g50",
+  "path": "u1/u1/u1g4/u1g50",
+  "name": "Read the statements and think about your",
+  "types": {
+   "multi_media_upload": 2,
+   "true_false": 16
+  }
+ },
+ {
+  "leaf": "u1g51",
+  "path": "u1/u1/u1g4/u1g51",
+  "name": "Work in groups and share your answers. C",
+  "types": {
+   "multi_media_upload": 2,
+   "true_false": 16
+  }
+ },
+ {
+  "leaf": "u1g52",
+  "path": "u1/u1/u1g4/u1g52",
+  "name": "多媒体上传",
+  "types": {
+   "multi_media_upload": 2,
+   "true_false": 16
+  }
+ },
+ {
+  "leaf": "u1g12",
+  "path": "u1/u1/u1g11/u1g12",
+  "name": "A glimpse of China",
+  "types": {
+   "multi_media_upload": 2,
+   "true_false": 16
+  }
+ },
+ {
+  "leaf": "u1g24",
+  "path": "u1/u1/u1g11/u1g24",
+  "name": "Viewing world cultures",
+  "types": {
+   "multi_media_upload": 2,
+   "true_false": 16
+  }
+ },
+ {
+  "leaf": "u1g35",
+  "path": "u1/u1/u1g34/u1g35",
+  "name": "Group discussion",
+  "types": {
+   "multi_media_upload": 2,
+   "true_false": 16
+  }
+ },
+ {
+  "leaf": "u1g58",
+  "path": "u1/u1/u1g48/u1g58",
+  "name": "量表题",
+  "types": {
+   "multi_media_upload": 2,
+   "true_false": 16
+  }
+ }
+]

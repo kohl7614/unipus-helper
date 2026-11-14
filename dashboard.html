@@ -4,83 +4,144 @@
 <meta charset="utf-8">
 <title>U校园自动化助手</title>
 <style>
-  :root { --bg:#0f1420; --card:#1a2233; --line:#2a3550; --tx:#dde6f5; --sub:#8fa2c0; --ok:#5ad18b; --warn:#f0b34e; --bad:#e8695f; --acc:#5b8cff; }
-  * { box-sizing:border-box; }
-  body { margin:0; font:14px/1.6 "Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--tx); }
-  .wrap { max-width:1080px; margin:0 auto; padding:24px 16px 60px; }
-  h1 { font-size:20px; margin:0 0 4px; } .sub { color:var(--sub); font-size:12px; margin-bottom:20px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
-  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
-  button { background:var(--acc); border:0; color:#fff; padding:7px 16px; border-radius:8px; cursor:pointer; font-size:13px; }
-  button.stop { background:var(--bad); } button:disabled { opacity:.5; cursor:not-allowed; }
-  select,input { background:#0d1220; color:var(--tx); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:13px; }
-  table { width:100%; border-collapse:collapse; font-size:13px; }
-  th,td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); }
-  th { color:var(--sub); font-weight:600; }
-  .bar { background:#0d1220; border-radius:6px; height:8px; width:140px; overflow:hidden; }
-  .bar i { display:block; height:100%; background:var(--ok); }
-  #log { white-space:pre-wrap; font:12px/1.5 Consolas,monospace; color:#9fb3d4; max-height:260px; overflow:auto; background:#0d1220; padding:10px; border-radius:8px; }
-  .st { font-size:12px; color:var(--sub); } .on { color:var(--warn); }
+:root { --bg:#0d1220; --card:#161f33; --line:#2a3856; --tx:#dbe6f8; --sub:#8fa2c4; --ok:#4fd18b; --warn:#f0b34e; --bad:#e8695f; --acc:#5b8cff; --oral:#c58fff; }
+* { box-sizing:border-box; }
+body { margin:0; font:14px/1.6 "Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--tx); }
+.wrap { max-width:1150px; margin:0 auto; padding:22px 16px 70px; }
+h1 { font-size:21px; margin:0 0 2px; } .sub { color:var(--sub); font-size:12px; margin-bottom:18px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:14px; }
+.row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+button { background:var(--acc); border:0; color:#fff; padding:8px 16px; border-radius:8px; cursor:pointer; font-size:13px; }
+button.oral { background:var(--oral); } button.stop { background:var(--bad); }
+button.warn { background:var(--warn); color:#333; }
+button:disabled { opacity:.45; cursor:not-allowed; }
+select,input { background:#0d1220; color:var(--tx); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:13px; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+.stat { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; }
+.stat b { font-size:24px; display:block; }
+.stat span { color:var(--sub); font-size:12px; }
+.bar { background:#0d1220; border-radius:6px; height:9px; width:100%; overflow:hidden; margin-top:6px; }
+.bar i { display:block; height:100%; background:var(--ok); }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th,td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); }
+th { color:var(--sub); font-weight:600; }
+tr:hover td { background:#1c2740; }
+#log { white-space:pre-wrap; font:12px/1.55 Consolas,monospace; color:#9fb3d4; max-height:280px; overflow:auto; background:#0d1220; padding:10px; border-radius:8px; }
+.badge { display:inline-block; padding:1px 8px; border-radius:10px; font-size:11px; margin-left:6px; }
+.b-ok { background:rgba(79,209,139,.15); color:var(--ok); }
+.b-no { background:rgba(232,105,95,.15); color:var(--bad); }
+h3 { margin:0 0 10px; font-size:15px; }
+.st { font-size:12px; color:var(--sub); } .on { color:var(--warn); }
+details summary { cursor:pointer; color:var(--sub); font-size:13px; }
+.unit-tree { max-height:420px; overflow:auto; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>📚 U校园自动化助手</h1>
-  <div class="sub">学习进度 / 测验做题(dry-run) / 实时日志 · 数据源 docs/state.json</div>
+  <div class="sub">学习进度 / 自动答题 / 口语录音 / 防风控节奏 · <span id="student"></span></div>
+
+  <div class="stats" id="stats"></div>
 
   <div class="card">
+    <h3>⚡ 任务执行</h3>
     <div class="row">
-      <select id="unit"><option value="0">全部单元</option></select>
-      <button id="btnStudy">▶ 刷课件进度</button>
-      <input id="quizUnit" type="number" min="1" placeholder="单元号" style="width:90px">
-      <button id="btnQuiz">📝 测验 dry-run</button>
+      <select id="unit">
+        <option value="">全部单元</option>
+      </select>
+      <button id="btnStudy">▶ 刷学习进度</button>
+      <button id="btnQuiz" class="warn">📝 答题 dry-run</button>
+      <button id="btnQuizCommit" class="warn">✍ 答题并提交</button>
+      <button id="btnOral" class="oral">🎙 口语 dry-run</button>
+      <button id="btnOralCommit" class="oral">🎙 口语并提交</button>
       <button id="btnStop" class="stop">■ 停止</button>
-      <span class="st" id="runState"></span>
     </div>
+    <div class="st" id="runState" style="margin-top:8px"></div>
   </div>
 
   <div class="card">
-    <h3 style="margin:0 0 10px;font-size:15px">单元进度</h3>
-    <table id="tbl"><thead><tr><th>单元</th><th>标题</th><th>进度</th><th>比例</th></tr></thead><tbody></tbody></table>
+    <h3>🌳 单元进度(服务端核对)</h3>
+    <div class="unit-tree">
+      <table id="tbl"><thead><tr><th>单元</th><th>节点</th><th>状态</th></tr></thead><tbody></tbody></table>
+    </div>
     <div class="st" id="updated"></div>
   </div>
 
   <div class="card">
-    <h3 style="margin:0 0 10px;font-size:15px">运行日志</h3>
+    <h3>📜 运行日志</h3>
     <div id="log">(暂无日志)</div>
   </div>
 </div>
 <script>
 const $ = s => document.querySelector(s);
-async function refresh() {
-  try {
-    const d = await (await fetch('/api/progress')).json();
-    // 单元下拉(只初始化一次)
-    const sel = $('#unit'); const cur = sel.value;
-    if (sel.options.length <= 1 && d.hw && d.hw.chapters) {
-      d.hw.chapters.forEach(c => { const o = document.createElement('option'); o.value = c.unit; o.textContent = `unit ${c.unit}: ${c.title||''}`.slice(0,40); sel.appendChild(o); });
-    }
-    sel.value = cur;
-    // 进度表
-    if (d.hw && d.hw.chapters) {
-      const tb = $('#tbl tbody'); tb.innerHTML = '';
-      d.hw.chapters.forEach(c => {
-        const pct = c.total ? Math.round(c.done/c.total*100) : 0;
-        tb.insertAdjacentHTML('beforeend',
-          `<tr><td>unit ${c.unit}</td><td>${c.title||''}</td><td>${c.done}/${c.total}</td>
-           <td><div class="bar"><i style="width:${pct}%"></i></div></td></tr>`);
+const esc = s => (s||'').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+function render(d) {
+  // 学生信息
+  const stu = d.student || {};
+  $('#student').textContent = stu.name ? `${stu.name} (${stu.num})` : '';
+  // 统计卡
+  const sm = d.summary || {};
+  const pct = sm.totalLeaves ? Math.round(sm.studyDone / sm.totalLeaves * 100) : 0;
+  $('#stats').innerHTML = `
+    <div class="stat"><b>${sm.studyDone || 0}/${sm.totalLeaves || 0}</b><span>学习节点完成</span>
+      <div class="bar"><i style="width:${pct}%"></i></div></div>
+    <div class="stat"><b>${sm.answersCached || 0}</b><span>答案缓存</span></div>
+    <div class="stat"><b>${sm.oralDone || 0}</b><span>口语已处理</span></div>
+    <div class="stat"><b>${(sm.quizLast && sm.quizLast.entries) || 0}</b><span>上次 quiz 节点数</span></div>`;
+  // 单元下拉
+  const sel = $('#unit'); const cur = sel.value;
+  if (sel.options.length <= 1 && d.units) {
+    d.units.forEach(u => { const o = document.createElement('option');
+      o.value = u.id.replace('u',''); o.textContent = `${u.id}: ${(u.name||'').slice(0,25)}`; sel.appendChild(o); });
+  }
+  sel.value = cur;
+  // 单元树
+  if (d.units) {
+    const tb = $('#tbl tbody'); tb.innerHTML = '';
+    d.units.forEach(u => {
+      tb.insertAdjacentHTML('beforeend',
+        `<tr><td colspan="3" style="color:var(--acc);font-weight:600">${esc(u.id)} — ${esc(u.name)} <span class="badge b-ok">${u.studyDone}/${u.leaves} leaves</span></td></tr>`);
+      (u.children||[]).forEach(c => {
+        if (c.children && c.children.length) {
+          tb.insertAdjacentHTML('beforeend',
+            `<tr><td>└ ${esc(c.id)}</td><td>${esc(c.name)}</td><td><span class="badge ${c.studyDone?'b-ok':'b-no'}">${c.studyDone?'已刷':'待处理'}</span></td></tr>`);
+          (c.children||[]).forEach(cc => {
+            tb.insertAdjacentHTML('beforeend',
+              `<tr><td style="padding-left:34px">└ ${esc(cc.id)}</td><td>${esc(cc.name)}</td><td><span class="badge ${cc.studyDone?'b-ok':'b-no'}">${cc.studyDone?'✓ done':'—'}</span></td></tr>`);
+          });
+        } else {
+          tb.insertAdjacentHTML('beforeend',
+            `<tr><td>└ ${esc(c.id)}</td><td>${esc(c.name)}</td><td><span class="badge ${c.studyDone?'b-ok':'b-no'}">${c.studyDone?'✓ done':'—'}</span></td></tr>`);
+        }
       });
-      $('#updated').textContent = '更新于 ' + (d.hw.updated_at || '-') + (d.hw.manual_nodes && d.hw.manual_nodes.length ? ` · ${d.hw.manual_nodes.length} 个需人工节点` : '');
-    }
-    // 运行态
-    $('#runState').innerHTML = d.run.running ? `<span class="on">运行中: ${d.run.cmd} (pid ${d.run.pid})</span>` : '空闲';
-    $('#btnStudy').disabled = $('#btnQuiz').disabled = d.run.running;
-    if (d.log) { const el = $('#log'); el.textContent = d.log; el.scrollTop = el.scrollHeight; }
-  } catch (e) { /* 服务重启瞬间忽略 */ }
+    });
+  }
+  $('#updated').textContent = '数据更新于 ' + (d.updated_at || '-');
+  // 运行态
+  $('#runState').innerHTML = d.run.running
+    ? `<span class="on">● 运行中: ${esc(d.run.cmd)} (pid ${d.run.pid})</span>`
+    : '○ 空闲';
+  const busy = d.run.running;
+  ['btnStudy','btnQuiz','btnQuizCommit','btnOral','btnOralCommit'].forEach(id => $('#' + id).disabled = busy);
+  if (d.log) { const el = $('#log'); if (el.dataset.last !== d.log.slice(-120)) { el.textContent = d.log; el.scrollTop = el.scrollHeight; el.dataset.last = d.log.slice(-120); } }
 }
-$('#btnStudy').onclick = async () => { await fetch('/api/run/study', {method:'POST', body: JSON.stringify({unit:+$('#unit').value})}); refresh(); };
-$('#btnQuiz').onclick = async () => { const u = +$('#quizUnit').value || 0; if (!u) { alert('请填单元号'); return; } await fetch('/api/run/quiz', {method:'POST', body: JSON.stringify({unit:u})}); refresh(); };
-$('#btnStop').onclick = async () => { await fetch('/api/run/stop', {method:'POST'}); refresh(); };
+
+async function refresh() {
+  try { render(await (await fetch('/api/overview')).json()); } catch (e) {}
+}
+async function post(url, body) {
+  const r = await fetch(url, {method: 'POST', body: JSON.stringify(body || {})});
+  const j = await r.json();
+  if (j.msg) alert(j.msg);
+  refresh();
+}
+$('#btnStudy').onclick = () => post('/api/run/study', {unit: $('#unit').value});
+$('#btnQuiz').onclick = () => post('/api/run/quiz', {unit: $('#unit').value, commit: false});
+$('#btnQuizCommit').onclick = () => { if (confirm('真实提交答案?(判断/选择题自动判分)')) post('/api/run/quiz', {unit: $('#unit').value, commit: true}); };
+$('#btnOral').onclick = () => post('/api/run/oral', {commit: false});
+$('#btnOralCommit').onclick = () => { if (confirm('真实录音提交口语题?(TTS 语音作答)')) post('/api/run/oral', {commit: true}); };
+$('#btnStop').onclick = () => post('/api/run/stop', {});
 refresh(); setInterval(refresh, 4000);
 </script>
 </body>
