@@ -376,3 +376,15 @@ python uc.py status                    # 核对进度
 1. **auto-graded 题的上报机制**(u2-u12 pass=0 的解法):进 leaf 单题视图(4段路径)显式提交?
    或组视图有整体提交入口?对照 u1g17 pass 的操作序列逆向
 2. **oral 题视图**:用户手动打开一个口语题节点(Speaking out/个人陈述)记录节点名即可精确锁定
+
+## 11-15 口语自动录音结论(重要)
+
+- **视图定位已解决**:用户点开 Speaking out 节点即渲染 8 道 oral_personal_state
+  (真实路径 5 层:u1/u1g34/u1g35/u1g36/u1g37/u1g38——之前的叶子遍历只到 3-4 层所以漏)
+- **提交流程全通**:GLM 陈述→TTS→点击开始→提交,8+8=16 题已提交
+- **但虚拟麦克风未生效**:init script 预注入 + 手动调用验证(hook 有效,fakeWorked=true)
+  双重确认后,组件点击开始时**仍不调用** navigator.mediaDevices.getUserMedia——
+  **新版口语组件不走标准 WebRTC 录音 API**(可能网页端不支持真录音/依赖 App 桥接)
+- **已提交的是空录音**——⚠️ 用户需在平台 UI 手动重录(每题有「重新录音」按钮),
+  GLM 陈述文本已生成在 docs/answers.json 可直接照读
+- 自动录音路线标记为**网页端不可行**;如需自动作答需逆向组件 SDK 的采集通道(成本高)
