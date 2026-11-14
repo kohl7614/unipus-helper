@@ -32,28 +32,26 @@ REVIEW_PATH = DOCS / "quiz_review.md"
 QUESTION_JS = r"""() => {
     const out = {blocks: []};
     // 锚点:answer_questionBox(一题一个盒子,类名含随机 hash → 用属性包含)
-    document.querySelectorAll('[class*="answer_questionBox"]').forEach((box, qi) => {
-        // 题干:question-stem(questionTitle 的本体,排除 TitleView 标题条)
+    document.querySelectorAll('[class*="answer_questionBox"]').forEach((box, boxIdx) => {
+        // 平台题型属性(最可靠):true_false / single_choice / multi_media_upload / ...
+        const qel = box.querySelector('[data-ipublish-question-type]');
+        const platformType = qel ? qel.getAttribute('data-ipublish-question-type') : '';
         const stemEl = box.querySelector('[class*="question-stem"], [class*="questionstem"]');
         const stem = (stemEl && stemEl.innerText || '').trim();
-        if (!stem) return;
         const ta = box.querySelector('textarea');
-        // 选项:label/radio 类元素
+        // 选项:answer_option(判断/选择通用)
         const opts = [];
-        box.querySelectorAll('label, [class*="choice-item"], [class*="option-item"]').forEach(o => {
+        box.querySelectorAll('[class*="answer_option"]').forEach(o => {
             const t = (o.innerText || '').trim();
             if (t && t.length <= 60) opts.push({text: t.slice(0, 80)});
         });
-        const radios = [];
-        box.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(inp => {
-            radios.push({name: inp.name || '', value: (inp.value || '').slice(0, 40), checked: inp.checked});
-        });
-        // 外层模式(提交/自动判题|计分):从最近的 block 标题拿
+        // 外层模式(提交/自动判题|计分)
         const blk = box.closest('[class*="questionBlockNode"]');
         const titleEl = blk && blk.querySelector('[class*="TitleView"]');
         const mode = (titleEl && titleEl.innerText || '').replace(/\s+/g, ' ').trim();
-        out.blocks.push({index: qi, mode,
-            questions: [{qi, stem: stem.slice(0, 600), hasTextarea: !!ta, options: opts, radios}]});
+        out.blocks.push({boxIdx, platformType, mode,
+            questions: [{qi: boxIdx, stem: stem.slice(0, 600), hasTextarea: !!ta,
+                         options: opts, boxIdx, platformType}]});
     });
     out.pageHint = (document.body.innerText || '').slice(0, 120).replace(/\s+/g, ' ');
     return out;
@@ -99,16 +97,15 @@ def glm_answer(q, cfg) -> dict | None:
 
 
 def classify(q) -> str:
-    if q.get("radios"):
-        return "judge" if any(r["value"].upper() in ("T", "F") for r in q["radios"]) else "choice"
-    if q.get("options"):
-        texts = [o["text"].strip().upper() for o in q["options"]]
-        if texts and all(t in ("T", "F", "TRUE", "FALSE", "对", "错", "正确", "错误") for t in texts):
-            return "judge"
+    pt = (q.get("platformType") or "").lower()
+    if "true_false" in pt:
+        return "judge"
+    if "choice" in pt and "single" in pt:
         return "choice"
+    if "upload" in pt or "media" in pt:
+        return "upload"
     if q.get("hasTextarea"):
         return "open"
-    # 启发:自动判题模式 + 无 textarea → 判断/选择(选项组件未渲染为 label)
     if "自动判题" in (q.get("mode") or "") and not q.get("hasTextarea"):
         return "judge"
     return "unknown"
@@ -154,50 +151,70 @@ def write_review(entries: list, dry: bool) -> Path:
 
 
 def commit_answer(player, ipub_frame, q, ans) -> bool:
-    """真实提交单题(填 textarea 或点选项 → 点提交)。"""
+    """真实提交单题(boxIndex 定位:点 answer_option → 点 block 级提交)。"""
     try:
-        if ans.get("kind") == "text" and q.get("hasTextarea"):
-            ipub_frame.evaluate(
-                """(v) => {
-                    const ta = document.querySelector('.i-question_i-question-container textarea, textarea');
+        bi = q.get("boxIdx", 0)
+        kind = ans.get("kind")
+        if kind in ("judge", "choice"):
+            # 判断:T/F;选择:按文本匹配 answer_option
+            want = "T" if ans.get("value") is True or str(ans.get("value")).upper() == "T" else \
+                   "F" if ans.get("value") is False or str(ans.get("value")).upper() == "F" else \
+                   str(ans.get("pick") or ans.get("value") or "")
+            clicked = ipub_frame.evaluate(
+                """(args) => {
+                    const box = document.querySelectorAll('[class*="answer_questionBox"]')[args.bi];
+                    if (!box) return {ok: false, err: 'no box ' + args.bi};
+                    const opts = Array.from(box.querySelectorAll('[class*="answer_option"]'))
+                        .filter(e => e.offsetParent !== null);
+                    const want = String(args.want).trim().toUpperCase();
+                    let target = opts.find(o => o.innerText.trim().toUpperCase() === want);
+                    if (!target && args.idx !== null && opts[args.idx]) target = opts[args.idx];
+                    if (!target) return {ok: false, err: 'option not found: ' + want +
+                        ' opts=' + opts.map(o => o.innerText.trim()).join(',')};
+                    target.click();
+                    return {ok: true, clicked: target.innerText.trim()};
+                }""",
+                {"bi": bi, "want": want,
+                 "idx": ans.get("pick") if isinstance(ans.get("pick"), int) else None})
+            if not clicked.get("ok"):
+                print(f"  [commit!] 选项点击失败: {clicked.get('err', '')[:120]}")
+                return False
+            print(f"  [commit] 已点选项 {clicked.get('clicked')}")
+            time.sleep(random.uniform(2, 5))
+        elif kind == "text":
+            filled = ipub_frame.evaluate(
+                """(args) => {
+                    const box = document.querySelectorAll('[class*="answer_questionBox"]')[args.bi];
+                    if (!box) return false;
+                    const ta = box.querySelector('textarea');
                     if (!ta) return false;
                     const setter = Object.getOwnPropertyDescriptor(
                         window.HTMLTextAreaElement.prototype, 'value').set;
-                    setter.call(ta, v);
+                    setter.call(ta, args.v);
                     ta.dispatchEvent(new Event('input', {bubbles: true}));
                     return true;
-                }""", ans.get("value", ""))
-        elif ans.get("kind") in ("judge", "choice") and q.get("options"):
-            want = str(ans.get("value")) if ans["kind"] == "judge" else str(ans.get("pick"))
-            idx = None
-            for i, o in enumerate(q["options"]):
-                ot = o["text"].strip().upper()
-                if ot == want.upper() or ot in ("T",) and want.upper() == "TRUE" or \
-                        (ot == "F" and want.upper() in ("FALSE",)):
-                    idx = i
-            if idx is None and ans["kind"] == "choice" and ans.get("pick"):
-                try:
-                    idx = int(ans["pick"])
-                except ValueError:
-                    idx = {"A": 0, "B": 1, "C": 2, "D": 3}.get(ans["pick"].upper())
-            if idx is None:
+                }""",
+                {"bi": bi, "v": ans.get("value", "")})
+            if not filled:
+                print("  [commit!] textarea 未找到")
                 return False
-            ipub_frame.evaluate(
-                """(i) => {
-                    const q = document.querySelector('.i-question_i-question-container, [class*=i-question-container]');
-                    const labels = q.querySelectorAll('label, [class*=choice-item], [class*=choice] label');
-                    if (labels[i]) labels[i].click();
-                    return labels.length;
-                }""", idx)
-        time.sleep(random.uniform(2, 5))
-        # 点提交
+            time.sleep(random.uniform(2, 5))
+        else:
+            return False
+        # 点提交:block 内含「提交」文本的可见最小元素(i-button 是 span 非标准 button)
         ok = ipub_frame.evaluate(
-            """() => {
-                const btns = Array.from(document.querySelectorAll('button'))
-                    .filter(b => b.offsetParent !== null && (b.innerText || '').trim() === '提交');
-                if (btns.length) { btns[0].click(); return true; }
+            """(bi) => {
+                const box = document.querySelectorAll('[class*="answer_questionBox"]')[bi];
+                const scope = (box && box.closest('[class*="questionBlockNode"]')) || document;
+                let target = null;
+                scope.querySelectorAll('*').forEach(e => {
+                    const t = (e.innerText || '').trim();
+                    if (t !== '提交' || e.offsetParent === null) return;
+                    if (!target || e.children.length < target.children.length) target = e;
+                });
+                if (target) { target.click(); return true; }
                 return false;
-            }""")
+            }""", bi)
         return bool(ok)
     except Exception as e:
         print(f"  [commit!] {str(e)[:100]}")
@@ -274,7 +291,10 @@ def cmd_quiz(args):
                 if not dry:
                     ipub = next((f for f in player.frames if "ipub.unipus.cn" in f.url), None)
                     for q in qs:
-                        if q.get("final_answer", {}).get("kind") == "skip":
+                        if args.limit and submitted >= args.limit:
+                            print(f"  [limit] 已达本次提交上限 {args.limit},跳过后续作答/提交。")
+                            break
+                        if q.get("final_answer", {}).get("kind") in ("skip", "upload"):
                             continue
                         ok = commit_answer(player, ipub, q, q["final_answer"])
                         if ok:
@@ -308,6 +328,7 @@ def main(argv=None):
     ap.add_argument("--commit", action="store_true", help="真实提交(默认 dry-run)")
     ap.add_argument("--all", action="store_true", help="探测全部叶子(默认只探测 Task/练习类)")
     ap.add_argument("--max-nodes", type=int, default=0)
+    ap.add_argument("--limit", type=int, default=0, help="commit 模式下最多提交题数(0=不限)")
     a = ap.parse_args(argv)
     return cmd_quiz(a)
 

@@ -302,3 +302,29 @@ python diag_course_after_login.py                       # 重新打开课程页(
 - [2026-11-14T14:27:33] study: 本次 0 节,累计 5/107。
 - [2026-11-14T14:37:36] study: 本次 0 节,累计 5/107。
 - [2026-11-14T14:47:54] study: 本次 0 节,累计 5/107。
+- [2026-11-14T14:53:20] quiz: 2 节点 36 题,模式=dry-run,提交 0。
+- [2026-11-14T14:56:47] quiz: 2 节点 36 题,模式=commit,提交 0。
+- [2026-11-14T14:58:08] study: 本次 0 节,累计 5/107。
+- [2026-11-14T15:01:28] quiz: 1 节点 18 题,模式=commit,提交 0。
+- [2026-11-14T15:03:30] quiz: 1 节点 18 题,模式=commit,提交 1。
+
+## 05:5x GLM 答题启用 + commit 链路验证(1 次真实提交)
+
+- 用户提供 GLM key(已写入本地 config.json,**不入库**)→ quiz 重跑:**36 题全部生成答案**
+  (32 判断 T/F + 4 开放英文段落),缓存 answers.json 同题复用。
+- commit 链路突破:平台题型属性 `data-ipublish-question-type`(true_false/upload 等);
+  T/F 选项=`answer_option` DIV;**提交按钮=i-button span(非标准 button)**(innerText=='提交'
+  的最深可见元素);limit 参数控制提交数。
+- **1 次真实提交完成**(启动提示词允许的核对):u1g3 节点 block,16 个判断题选项点选+提交
+  动作服务端受理;leaf 未即时 pass=block 内还有 upload 人工题未交(block 完整提交才 pass,
+  符合平台规则)。核对结论:提交链路真实有效,自动答题可行,upload 类为人工项。
+- 恢复 study:浅层展示节点已刷完,深层节点(While you listen/After you view 等 Task 页)
+  含练习,先跑 study 后跑 quiz 交题,两阶段交替。
+
+### 最终使用节奏(日常)
+```
+python uc_study.py --unit 1 --loop     # 阶段1:刷展示类节点(自动 pass)
+python uc_quiz.py --unit 1 --all       # 阶段2:GLM 答题 dry-run → 核对 review
+python uc_quiz.py --unit 1 --all --commit  # 阶段3:真实提交(判断/选择;upload 留人工)
+python uc.py status                    # 核对进度
+```
