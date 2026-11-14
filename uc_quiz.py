@@ -45,13 +45,14 @@ QUESTION_JS = r"""() => {
             const t = (o.innerText || '').trim();
             if (t && t.length <= 60) opts.push({text: t.slice(0, 80)});
         });
-        // 外层模式(提交/自动判题|计分)
+        // 外层模式:含「提交」→ 需手动提交;纯「自动判题|计分」→ 选项点击即判分
         const blk = box.closest('[class*="questionBlockNode"]');
         const titleEl = blk && blk.querySelector('[class*="TitleView"]');
         const mode = (titleEl && titleEl.innerText || '').replace(/\s+/g, ' ').trim();
-        out.blocks.push({boxIdx, platformType, mode,
+        const needSubmit = /提交/.test(mode);
+        out.blocks.push({boxIdx, platformType, mode, needSubmit,
             questions: [{qi: boxIdx, stem: stem.slice(0, 600), hasTextarea: !!ta,
-                         options: opts, boxIdx, platformType}]});
+                         options: opts, boxIdx, platformType, needSubmit}]});
     });
     out.pageHint = (document.body.innerText || '').slice(0, 120).replace(/\s+/g, ' ');
     return out;

@@ -119,10 +119,11 @@ function render(d) {
   }
   $('#updated').textContent = '数据更新于 ' + (d.updated_at || '-');
   // 运行态
-  $('#runState').innerHTML = d.run.running
-    ? `<span class="on">● 运行中: ${esc(d.run.cmd)} (pid ${d.run.pid})</span>`
+  const run = (d.run && d.run.running) ? d.run : (d.external || {});
+  $('#runState').innerHTML = run.running
+    ? `<span class="on">● 运行中: ${esc(run.cmd || '任务')}${run.pid ? ' (pid ' + run.pid + ')' : ''}</span>`
     : '○ 空闲';
-  const busy = d.run.running;
+  const busy = d.run.running || (d.external && d.external.running);
   ['btnStudy','btnQuiz','btnQuizCommit','btnOral','btnOralCommit'].forEach(id => $('#' + id).disabled = busy);
   if (d.log) { const el = $('#log'); if (el.dataset.last !== d.log.slice(-120)) { el.textContent = d.log; el.scrollTop = el.scrollHeight; el.dataset.last = d.log.slice(-120); } }
 }

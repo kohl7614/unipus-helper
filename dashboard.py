@@ -58,11 +58,33 @@ def _tail(path: Path, n: int = 6000) -> str:
         return ""
 
 
+def strip_html(s: str) -> str:
+    import re
+    return re.sub(r"<[^>]+>", "", s or "").replace("<", "").strip()
+
+
 def load_course_tree():
     try:
         return json.loads((DOCS / "course_full.json").read_text(encoding="utf-8"))
     except Exception:
         return {"units": []}
+
+
+def detect_running() -> dict:
+    """识别外部 CLI 启动的任务进程(dashboard 重启后仍能看到)。"""
+    import subprocess as sp
+    try:
+        out = sp.run(["powershell", "-NoProfile", "-Command",
+                      "(Get-CimInstance Win32_Process | Where-Object {$_.CommandLine -like "
+                      "'*uc_study.py*' -or $_.CommandLine -like '*uc_quiz.py*' -or $_.CommandLine -like '*uc_oral.py*'} "
+                      "| Select-Object -First 1) | ForEach-Object {$_.CommandLine}"],
+                     capture_output=True, text=True, timeout=15).stdout.strip()
+        if out:
+            cmd = " ".join(out.split()[-3:])[:80]
+            return {"running": True, "pid": None, "cmd": f"(外部进程) {cmd}"}
+    except Exception:
+        pass
+    return {"running": False, "pid": None, "cmd": ""}
 
 
 def overview():
@@ -81,13 +103,13 @@ def overview():
     units = []
     total_leaves = passed_total = 0
     for u in tree.get("units", []):
-        unit_info = {"id": u.get("id"), "name": u.get("name"), "leaves": 0,
+        unit_info = {"id": u.get("id"), "name": strip_html(u.get("name")), "leaves": 0,
                      "studyDone": 0, "serverPass": 0, "children": []}
 
         def walk(node, acc):
             nid = node.get("id")
             kids = node.get("children") or []
-            name = (node.get("name") or "").strip()[:45]
+            name = strip_html(node.get("name"))[:45]
             item = {"id": nid, "name": name,
                     "studyDone": any(k.split("/")[-1] == nid or k.split("/")[-1].startswith(nid)
                                      for k in done_keys)}
@@ -120,6 +142,7 @@ def overview():
             "oralDone": st.get("oral_done", 0),
         },
         "updated_at": st.get("updated_at", ""),
+        "external": detect_running(),
     }
 
 

@@ -263,7 +263,8 @@ def cmd_oral(args):
         oral_nodes = all_nodes
         # 找包含 oral_personal_state 的节点:直接遍历 Speaking out / 个人陈述 类节点
         results = []
-        targets = oral_nodes  # 全部节点(含中间组)遍历找 oral 组件(题按组视图渲染)
+        targets = [n for n in oral_nodes
+                   if len(n["path"].split("/")) >= 3]  # 合法路径(≥3段,非法短路径会崩SPA)
         print(f"[oral] 探测 {len(targets)} 个候选节点(dry={dry})")
         oral_done = 0
         for n in targets:
