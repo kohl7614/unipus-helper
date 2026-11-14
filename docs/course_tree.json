@@ -1,0 +1,450 @@
+{
+ "course_id": "course-v3:8d1e3b52700416e+cjyyzhstsjc+20260622",
+ "open_id": "be8362d608d149c6a351e09109e6e14b",
+ "units": [
+  {
+   "unit": "u1",
+   "name": "Lifestyle",
+   "caption": "Unit 1",
+   "children": [
+    {
+     "id": "u1g1",
+     "url": "u1g1",
+     "role": "node",
+     "name": "Learning objectives"
+    },
+    {
+     "id": "u1g4",
+     "url": "u1g4",
+     "role": "node",
+     "name": "Opening up"
+    },
+    {
+     "id": "u1g11",
+     "url": "u1g11",
+     "role": "node",
+     "name": "Taking in"
+    },
+    {
+     "id": "u1g34",
+     "url": "u1g34",
+     "role": "node",
+     "name": "Speaking out"
+    },
+    {
+     "id": "u1g48",
+     "url": "u1g48",
+     "role": "node",
+     "name": "Wrapping up"
+    }
+   ]
+  },
+  {
+   "unit": "u2",
+   "name": "Music",
+   "caption": "Unit 2",
+   "children": [
+    {
+     "id": "u2g60",
+     "url": "u2g60",
+     "role": "node",
+     "name": "Learning objectives"
+    },
+    {
+     "id": "u2g63",
+     "url": "u2g63",
+     "role": "node",
+     "name": "Opening up"
+    },
+    {
+     "id": "u2g65",
+     "url": "u2g65",
+     "role": "node",
+     "name": "Taking in"
+    },
+    {
+     "id": "u2g88",
+     "url": "u2g88",
+     "role": "node",
+     "name": "Speaking out"
+    },
+    {
+     "id": "u2g100",
+     "url": "u2g100",
+     "role": "node",
+     "name": "Wrapping up"
+    }
+   ]
+  },
+  {
+   "unit": "u3",
+   "name": "Cultural exchanges",
+   "caption": "Unit 3",
+   "children": [
+    {
+     "id": "u3g102",
+     "url": "u3g102",
+     "role": "node",
+     "name": "Learning objectives"
+    },
+    {
+     "id": "u3g105",
+     "url": "u3g105",
+     "role": "node",
+     "name": "Opening up"
+    },
+    {
+     "id": "u3g110",
+     "url": "u3g110",
+     "role": "node",
+     "name": "Taking in"
+    },
+    {
+     "id": "u3g133",
+     "url": "u3g133",
+     "role": "node",
+     "name": "Speaking out"
+    },
+    {
+     "id": "u3g143",
+     "url": "u3g143",
+     "role": "node",
+     "name": "Wrapping up"
+    }
+   ]
+  },
+  {
+   "unit": "u4",
+   "name": "New careers",
+   "caption": "Unit 4",
+   "children": [
+    {
+     "id": "u4g145",
+     "url": "u4g145",
+     "role": "node",
+     "name": "Learning objectives"
+    },
+    {
+     "id": "u4g148",
+     "url": "u4g148",
+     "role": "node",
+     "name": "Opening up"
+    },
+    {
+     "id": "u4g157",
+     "url": "u4g157",
+     "role": "node",
+     "name": "Taking in"
+    },
+    {
+     "id": "u4g178",
+     "url": "u4g178",
+     "role": "node",
+     "name": "Speaking out"
+    },
+    {
+     "id": "u4g191",
+     "url": "u4g191",
+     "role": "node",
+     "name": "Wrapping up"
+    }
+   ]
+  },
+  {
+   "unit": "u5",
+   "name": "Marriage law",
+   "caption": "Unit 5",
+   "children": [
+    {
+     "id": "u5g194",
+     "url": "u5g194",
+     "role": "node",
+     "name": "Learning objectives"
+    },
+    {
+     "id": "u5g197",
+     "url": "u5g197",
+     "role": "node",
+     "name": "Opening up"
+    },
+    {
+     "id": "u5g200",
+     "url": "u5g200",
+     "role": "node",
+     "name": "Taking in"
+    },
+    {
+     "id": "u5g221",
+     "url": "u5g221",
+     "role": "node",
+     "name": "Speaking out"
+    },
+    {
+     "id": "u5g234",
+     "url": "u5g234",
+     "role": "node",
+     "name": "Wrapping up"
+    }
+   ]
+  },
+  {
+   "unit": "u6",
+   "name": "Consumer rights",
+   "caption": "Unit 6",
+   "children": [
+    {
+     "id": "u6g236",
+     "url": "u6g236",
+     "role": "node",
+     "name": "Learning objectives"
+    },
+    {
+     "id": "u6g239",
+     "url": "u6g239",
+     "role": "node",
+     "name": "Opening up"
+    },
+    {
+     "id": "u6g241",
+     "url": "u6g241",
+     "role": "node",
+     "name": "Taking in"
+    },
+    {
+     "id": "u6g266",
+     "url": "u6g266",
+     "role": "node",
+     "name": "Speaking out"
+    },
+    {
+     "id": "u6g278",
+     "url": "u6g278",
+     "role": "node",
+     "name": "Wrapping up"
+    }
+   ]
+  },
+  {
+   "unit": "u7",
+   "name": "Literary economics",
+   "caption": "Unit 7",
+   "children": [
+    {
+     "id": "u7g281",
+     "url": "u7g281",
+     "role": "node",
+     "name": "Learning objectives"
+    },
+    {
+     "id": "u7g284",
+     "url": "u7g284",
+     "role": "node",
+     "name": "Opening up"
+    },
+    {
+     "id": "u7g289",
+     "url": "u7g289",
+     "role": "node",
+     "name": "Taking in"
+    },
+    {
+     "id": "u7g310",
+     "url": "u7g310",
+     "role": "node",
+     "name": "Speaking out"
+    },
+    {
+     "id": "u7g324",
+     "url": "u7g324",
+     "role": "node",
+     "name": "Wrapping up"
+    }
+   ]
+  },
+  {
+   "unit": "u8",
+   "name": "Personal finance",
+   "caption": "Unit 8",
+   "children": [
+    {
+     "id": "u8g326",
+     "url": "u8g326",
+     "role": "node",
+     "name": "Learning objectives"
+    },
+    {
+     "id": "u8g329",
+     "url": "u8g329",
+     "role": "node",
+     "name": "Opening up"
+    },
+    {
+     "id": "u8g335",
+     "url": "u8g335",
+     "role": "node",
+     "name": "Taking in"
+    },
+    {
+     "id": "u8g356",
+     "url": "u8g356",
+     "role": "node",
+     "name": "Speaking out"
+    },
+    {
+     "id": "u8g368",
+     "url": "u8g368",
+     "role": "node",
+     "name": "Wrapping up"
+    }
+   ]
+  },
+  {
+   "unit": "u9",
+   "name": "Navigating the world of digital marketing",
+   "caption": "Unit 9",
+   "children": [
+    {
+     "id": "u9g466",
+     "url": "u9g466",
+     "role": "node",
+     "name": "Learning objectives"
+    },
+    {
+     "id": "u9g469",
+     "url": "u9g469",
+     "role": "node",
+     "name": "Opening up"
+    },
+    {
+     "id": "u9g525",
+     "url": "u9g525",
+     "role": "node",
+     "name": "Taking in"
+    },
+    {
+     "id": "u9g548",
+     "url": "u9g548",
+     "role": "node",
+     "name": "Speaking out"
+    },
+    {
+     "id": "u9g561",
+     "url": "u9g561",
+     "role": "node",
+     "name": "Wrapping up"
+    }
+   ]
+  },
+  {
+   "unit": "u10",
+   "name": "Branding",
+   "caption": "Unit 10",
+   "children": [
+    {
+     "id": "u10g563",
+     "url": "u10g563",
+     "role": "node",
+     "name": "Learning objectives"
+    },
+    {
+     "id": "u10g566",
+     "url": "u10g566",
+     "role": "node",
+     "name": "Opening up"
+    },
+    {
+     "id": "u10g573",
+     "url": "u10g573",
+     "role": "node",
+     "name": "Taking in"
+    },
+    {
+     "id": "u10g598",
+     "url": "u10g598",
+     "role": "node",
+     "name": "Speaking out"
+    },
+    {
+     "id": "u10g610",
+     "url": "u10g610",
+     "role": "node",
+     "name": "Wrapping up"
+    }
+   ]
+  },
+  {
+   "unit": "u11",
+   "name": "Employee motivation",
+   "caption": "Unit 11",
+   "children": [
+    {
+     "id": "u11g613",
+     "url": "u11g613",
+     "role": "node",
+     "name": "Learning objectives"
+    },
+    {
+     "id": "u11g616",
+     "url": "u11g616",
+     "role": "node",
+     "name": "Opening up"
+    },
+    {
+     "id": "u11g620",
+     "url": "u11g620",
+     "role": "node",
+     "name": "Taking in"
+    },
+    {
+     "id": "u11g643",
+     "url": "u11g643",
+     "role": "node",
+     "name": "Speaking out"
+    },
+    {
+     "id": "u11g655",
+     "url": "u11g655",
+     "role": "node",
+     "name": "Wrapping up"
+    }
+   ]
+  },
+  {
+   "unit": "u12",
+   "name": "A cashless society",
+   "caption": "Unit 12",
+   "children": [
+    {
+     "id": "u12g657",
+     "url": "u12g657",
+     "role": "node",
+     "name": "Learning objectives"
+    },
+    {
+     "id": "u12g660",
+     "url": "u12g660",
+     "role": "node",
+     "name": "Opening up"
+    },
+    {
+     "id": "u12g665",
+     "url": "u12g665",
+     "role": "node",
+     "name": "Taking in"
+    },
+    {
+     "id": "u12g688",
+     "url": "u12g688",
+     "role": "node",
+     "name": "Speaking out"
+    },
+    {
+     "id": "u12g703",
+     "url": "u12g703",
+     "role": "node",
+     "name": "Wrapping up"
+    }
+   ]
+  }
+ ]
+}

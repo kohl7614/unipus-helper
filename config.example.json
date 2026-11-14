@@ -1,0 +1,18 @@
+{
+  "home_url": "https://u.unipus.cn/",
+  "course_id": "",
+  "llm": {
+    "providers": [
+      {"name": "glm", "api_key": ""},
+      {"name": "deepseek", "api_key": ""}
+    ]
+  },
+  "pace": {
+    "page_min_wait": 5, "page_max_wait": 15,
+    "article_min_wait": 25, "article_max_wait": 45,
+    "gap_min": 30, "gap_max": 50,
+    "think_min": 3, "think_max": 9,
+    "submit_min": 30, "submit_max": 50,
+    "max_nodes_per_run": 999
+  }
+}
